@@ -1,8 +1,13 @@
 # @nbtca/docs
 
+[![npm](https://img.shields.io/npm/v/@nbtca/docs)](https://www.npmjs.com/package/@nbtca/docs)
+[![CI](https://github.com/nbtca/docs/actions/workflows/ci.yml/badge.svg)](https://github.com/nbtca/docs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Typed client for the [NBTCA documents repository](https://github.com/nbtca/documents).
 It lists, reads, and searches the Markdown documents, keeps a hash-verified local cache, and
 reads from a mirror when GitHub is slow or unreachable. Rendering is up to the consumer.
+It has no runtime dependencies and runs on Node.js 20.12 or later.
 
 ## Install
 
@@ -42,8 +47,8 @@ restarting offline. The first load still needs a network connection.
 | `clear()`                 | Drops all cached values and in-flight requests                             |
 
 `parseDoc(path, markdown)` extracts the same metadata as `getDocument` from content you already
-have. Component metadata covers `PageHero`, `FactStrip`, `LinkCard`, `Split`, `TimelineEntry`, and
-`Figure`.
+have. Component metadata covers `PageHero`, `FactStrip`, `LinkCard`, `Split`, `TimelineEntry`,
+`Figure`, and `Band`.
 
 ## Options
 
