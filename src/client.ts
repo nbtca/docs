@@ -19,27 +19,19 @@ const DEFAULTS = {
   fileTtlMs: 10 * 60 * 1000,
 } as const;
 
+// Dot-prefixed names and non-Markdown files are filtered separately.
 const SKIP = new Set([
-  '.github',
-  '.husky',
-  '.vitepress',
-  '.vscode',
   'node_modules',
   'assets',
+  'checks',
+  'docs',
+  'functions',
   'public',
   'scripts',
   'utils',
-  'package.json',
-  'pnpm-lock.yaml',
-  'tsconfig.json',
-  'eslint.config.mjs',
-  '.nvmrc',
-  '.gitignore',
-  '.markdownlint-cli2.jsonc',
   'CONTRIBUTING.md',
   'CONTEXT.md',
   'README.md',
-  'docs',
 ]);
 
 const TREE_KEY = 'tree';
