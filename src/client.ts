@@ -44,6 +44,9 @@ const SKIP = new Set([
 
 const TREE_KEY = 'tree';
 const BUNDLE_KEY = 'bundle';
+const DIR_TIMEOUT_MS = 10_000;
+const TREE_TIMEOUT_MS = 20_000;
+const FILE_TIMEOUT_MS = 15_000;
 const MIRROR_TIMEOUT_MS = 15_000;
 const BUNDLE_TIMEOUT_MS = 30_000;
 const SHA = /^[0-9a-f]{40}$/;
@@ -521,7 +524,7 @@ export function createDocsClient(options: DocsClientOptions = {}): DocsClient {
   async function loadDir(path: string, generation: number): Promise<DocItem[]> {
     const url = `${apiRepoUrl}/contents/${encodePath(path)}?ref=${encodedBranch}`;
     try {
-      return await withResponse(url, 10_000, async (response) => {
+      return await withResponse(url, DIR_TIMEOUT_MS, async (response) => {
         if (!response.ok) {
           const stale = dirCache.getStale(path);
           if (stale !== undefined && (await isTransientResponse(response))) return copyItems(stale);
@@ -559,7 +562,7 @@ export function createDocsClient(options: DocsClientOptions = {}): DocsClient {
     }
     const url = `${apiRepoUrl}/git/trees/${encodedBranch}?recursive=1`;
     try {
-      return await withResponse(url, 20_000, async (response) => {
+      return await withResponse(url, TREE_TIMEOUT_MS, async (response) => {
         if (!response.ok) {
           const stale = knownTree();
           if (stale !== undefined && (await isTransientResponse(response))) return copyItems(stale);
@@ -619,7 +622,7 @@ export function createDocsClient(options: DocsClientOptions = {}): DocsClient {
     }
     const url = `${rawRepoUrl}/${encodedBranch}/${encodePath(path)}`;
     try {
-      return await withResponse(url, 15_000, async (response) => {
+      return await withResponse(url, FILE_TIMEOUT_MS, async (response) => {
         if (!response.ok) {
           const stale = fileCache.getStale(path);
           if (stale !== undefined && (await isTransientResponse(response))) return stale;
