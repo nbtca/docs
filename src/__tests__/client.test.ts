@@ -88,6 +88,19 @@ describe('createDocsClient', () => {
     expect(items.find((i) => i.name === 'guide.md')).toBeDefined();
   });
 
+  it('hides code directories of the documents repository', async () => {
+    mockFetch({
+      ok: true,
+      json: async () => [
+        { name: 'checks', path: 'checks', type: 'dir' },
+        { name: 'functions', path: 'functions', type: 'dir' },
+        { name: 'repair', path: 'repair', type: 'dir' },
+      ],
+    });
+    const items = await createDocsClient().listDir();
+    expect(items.map((item) => item.name)).toEqual(['repair']);
+  });
+
   it('does not expose symlinks or submodules as document files', async () => {
     mockFetch({
       ok: true,
